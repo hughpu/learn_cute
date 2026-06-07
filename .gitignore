@@ -1,0 +1,33 @@
+# Build outputs
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# Compiled artifacts
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+*.out
+*.ptx
+*.cubin
+*.fatbin
+
+# CUDA/NVIDIA profiling
+*.nsys-rep
+*.qdrep
+*.sqlite
+
+# Editors and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
