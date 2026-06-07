@@ -29,13 +29,12 @@ target_compile_options(learn_cute
         $<$<COMPILE_LANGUAGE:CUDA>:--expt-extended-lambda>
 )
 
-set(CUTE_INCLUDE_DIR "" CACHE PATH "Path to CUTLASS include directory containing cute/tensor.hpp")
-if(CUTE_INCLUDE_DIR)
-    if(NOT EXISTS "${CUTE_INCLUDE_DIR}/cute/tensor.hpp")
-        message(FATAL_ERROR "CUTE_INCLUDE_DIR must point to a directory containing cute/tensor.hpp")
-    endif()
-
+set(_DEFAULT_CUTE_INCLUDE_DIR "${PROJECT_SOURCE_DIR}/third_party/cutlass/include")
+set(CUTE_INCLUDE_DIR "${_DEFAULT_CUTE_INCLUDE_DIR}" CACHE PATH "Path to CUTLASS include directory containing cute/tensor.hpp")
+if(EXISTS "${CUTE_INCLUDE_DIR}/cute/tensor.hpp")
     target_include_directories(learn_cute INTERFACE "${CUTE_INCLUDE_DIR}")
+else()
+    message(STATUS "CuTe headers not found at ${CUTE_INCLUDE_DIR}; add the CUTLASS submodule or pass -DCUTE_INCLUDE_DIR=...")
 endif()
 
 add_executable(learn_cute_smoke src/main.cu)
